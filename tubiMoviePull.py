@@ -3,6 +3,7 @@ from selenium import webdriver
 import time
 import re
 import requests
+import movieObj
 #connect to tmdb api
 url = "https://api.themoviedb.org/3/search/movie?query=green lantern&include_adult=false&language=en-US&page=1"
 urlbeg = "https://api.themoviedb.org/3/search/movie?query="
