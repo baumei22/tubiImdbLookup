@@ -2,48 +2,98 @@
 class movTree:
     def __init__(self, root):
         self.root = root
-    def sort(self):
-        if(self.left != None):
+    def sort(self, node):
+        if(node.left != None):
             #correct ordering
-            if(self.left.id <= self.id):
-                self.left.sort()
-            #incorrect ordering; self.left.id > self.id
+            if(node.left.id <= node.id):
+                node.left.sort()
+            #incorrect ordering; node.left.id > node.id
             else:
                 #swap places
-                larger = self.left
-                if(self.parent != None):
-                    if(self.parent.left == self):
-                        self.parent.left == larger
+                larger = node.left
+                if(node.parent != None):
+                    if(node.parent.left == node):
+                        node.parent.left == larger
                     else:
-                        self.parent.right == larger
-                larger.parent = self.parent
-                self.parent = larger
+                        node.parent.right == larger
+                larger.parent = node.parent
+                node.parent = larger
 
-                self.left = larger.left
-                self.left.parent = self
-                larger.left = self
+                node.left = larger.left
+                node.left.parent = node
+                larger.left = node
 
                 temp = larger.right
-                larger.right = self.right
+                larger.right = node.right
                 larger.right.parent = larger
-                self.right = temp
-                self.right.parent = self
+                node.right = temp
+                node.right.parent = node
                 #need to keep going up if it's also larger than it's grandparent
                 if(larger.parent != None):
                     larger.parent.sort()
-                self.left.sort()
-        if(self.right != None):
+                node.left.sort()
+        if(node.right != None):
             #correct ordering
-            if(self.right.id >= self.id):
-                self.right.sort()
+            if(node.right.id >= node.id):
+                node.right.sort()
             #incorrect ordering
             else:
                 #swap places
-                smaller = 
+                smaller = node.right
+                if(node.parent != None):
+                    if(node.parent.right == node):
+                        node.parent.right = smaller
+                    else:
+                        node.parent.left = smaller
+                smaller.parent = node.parent
+                node.parent = smaller
+
+                node.right = smaller.right
+                smaller.right = node
+                node.right.parent = node
+
+                temp = smaller.left
+                smaller.left = node.left
+                smaller.left.parent = smaller
+                node.left = temp
+                node.left.parent = node
+
     def addMovie(self, movie):
-        
+        #movie not already in structure
+        exists = search(movie.id)
+        if(exists == None):
+            root.parent = movie
+            movie.left = root
+            self.root = movie
+            sort(self, self.root)
+            return movie
+        else:
+            return exists
+
     def removeMovie(self, movie):
-        
+        if(movie.parent == None):
+            if(movie.right == None):
+                
+            cur = movie.right
+            if(cur.left == None):
+                cur.left = movie.left
+            while(cur.left != None):
+                cur = cur.left
+            cur.left = movie.left
+            cur.right = movie.right
+
+
+    def search(self, idNum):
+        cur = self.root
+        while(cur != None && cur.id != idNum):
+            if(cur.id < idNum):
+                cur = cur.right
+            elif(cur.id > idNum):
+                cur = cur.left
+        if(cur.id == idNum):
+            return cur
+        else:
+            return None
 #binary node with more info
 class movie:
     def __init__(self, title, tmdbId, imdbId = None, left = None, right = None, parent = None):
