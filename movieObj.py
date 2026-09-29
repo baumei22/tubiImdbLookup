@@ -1,12 +1,17 @@
+#testing, make tree with root 1, add 11, add 4, 11 disappears
+
+
 #binary tree with nodes sorted by tmdbId
 class movTree:
     def __init__(self, root):
         self.root = root
+        #param self, starting position of sorting
     def sort(self, node):
         if(node.left != None):
             #correct ordering
             if(node.left.id <= node.id):
-                node.left.sort()
+                ##node.left.sort()
+                self.sort(node.left)
             #incorrect ordering; node.left.id > node.id
             else:
                 #swap places
@@ -25,17 +30,24 @@ class movTree:
 
                 temp = larger.right
                 larger.right = node.right
-                larger.right.parent = larger
+                if(node.right != None):
+                    larger.right.parent = larger
+                    
                 node.right = temp
-                node.right.parent = node
+                
+                if(node.right != None):
+                    node.right.parent = node
                 #need to keep going up if it's also larger than it's grandparent
                 if(larger.parent != None):
-                    larger.parent.sort()
-                node.left.sort()
+                    ##larger.parent.sort()
+                    self.sort(larger.parent)
+                ##node.left.sort()
+                self.sort(node.left)
         if(node.right != None):
             #correct ordering
             if(node.right.id >= node.id):
-                node.right.sort()
+                ##node.right.sort()
+                self.sort(node.right)
             #incorrect ordering
             else:
                 #swap places
@@ -52,6 +64,7 @@ class movTree:
                 smaller.right = node
                 node.right.parent = node
 
+                ########FIX INCASE NODE.left or right are None
                 temp = smaller.left
                 smaller.left = node.left
                 smaller.left.parent = smaller
@@ -60,20 +73,22 @@ class movTree:
 
     def addMovie(self, movie):
         #movie not already in structure
-        exists = search(movie.id)
+        exists = self.search(movie.id)
         if(exists == None):
-            root.parent = movie
-            movie.left = root
+            self.root.parent = movie
+            movie.left = self.root
             self.root = movie
-            sort(self, self.root)
+            print("sorting")
+            self.sort(self.root)
             return movie
         else:
             return exists
-
+    #returns node that replaced the removed node
     def removeMovie(self, movie):
         if(movie.parent == None):
             if(movie.right == None):
-                
+                if(movie.left == None):
+                    return None
             cur = movie.right
             if(cur.left == None):
                 cur.left = movie.left
@@ -85,12 +100,12 @@ class movTree:
 
     def search(self, idNum):
         cur = self.root
-        while(cur != None && cur.id != idNum):
+        while(cur != None and cur.id != idNum):
             if(cur.id < idNum):
                 cur = cur.right
             elif(cur.id > idNum):
                 cur = cur.left
-        if(cur.id == idNum):
+        if(cur != None and cur.id == idNum):
             return cur
         else:
             return None
