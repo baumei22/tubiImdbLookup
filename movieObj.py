@@ -21,6 +21,8 @@ class movTree:
                         node.parent.left == larger
                     else:
                         node.parent.right == larger
+                else:
+                    self.root = larger
                 larger.parent = node.parent
                 node.parent = larger
 
@@ -57,6 +59,8 @@ class movTree:
                         node.parent.right = smaller
                     else:
                         node.parent.left = smaller
+                else:
+                    self.root = node.right
                 smaller.parent = node.parent
                 node.parent = smaller
 
