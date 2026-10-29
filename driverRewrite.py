@@ -3,16 +3,23 @@ from selenium import webdriver
 import time
 import re
 import requests
+import ast
 #import movieObj
 def main():
     headers = startUp('eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI4MzAyZjBiNTg4MmU2NGNlNGZmN2JhOGFkYzQ5ZTM3OCIsIm5iZiI6MTc4OTUzMTE3OC40NDksInN1YiI6IjZhYWExNDJhM2Y4YTM1YjQxMmU5NTE2YyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.hQnFfNjklarSEbEWFakHmAahSWDtFsGiqYtnukKN7Kk')
-    #myList = ripTubi()
-    myList = ripTubiSitemap()
-    findtmdbId(myList, headers)
-    findimdbId(myList, headers)
-    #create and write file
-    writeTo('fromSitemap', myList)
-    print(myList)
+    #myList = ripTubiSitemap()
+    with open('fromSitemapFull.txt', 'r', encoding = 'utf-8') as f:
+        myList = [ast.literal_eval(line.strip()) for line in f]
+        print(len(myList))
+    for p in range(17, 71):
+        findtmdbId(myList[1000*p:(1000*p)+1000], headers)
+        findimdbId(myList[1000*p:(1000*p)+1000], headers)
+        #create and write file
+        writeTo('moviesWithIds', myList[1000*p:(1000*p)+1000])
+
+        print(f'{1000*p} + to + {(1000*p)+1000}')
+        time.sleep(5)
+    #print(myList)
 #logs into tmdb api
 def startUp(key):
     keyHeader = "Bearer " + key
@@ -23,6 +30,7 @@ def startUp(key):
     return headers
 
 #returns 2d array with just movie title in each sub array, also writes list to txt
+#pulls from given tubi page
 def ripTubi():
     driver = webdriver.Chrome()
     url = "https://tubitv.com/category/action"
@@ -50,19 +58,25 @@ def ripTubi():
     driver.quit()
     return dataList
 
+#returns 2d array with movie title in subarray, pulled from sitemap
 def ripTubiSitemap():
+    numSitemapPages = 356
+    fullList = []
     driver = webdriver.Chrome()
     url = "https://tubitv.com/sitemaps/sitemap/movies/"
-    driver.get(url)
-    soup = BeautifulSoup(driver.page_source, 'lxml')
-    fullList = []
-    newMovTitle = soup.find_all('li')
-    print(newMovTitle)
-    for i in range(0, len(newMovTitle)):
-        start = str(newMovTitle[i]).find('">') + 2
-        end = str(newMovTitle[i]).find("</a>")
-        
-        fullList.append([str(newMovTitle[i])[start:end]])
+    curpage = ''
+    for j in range(2, numSitemapPages + 1):
+        driver.get(url + curpage)
+        soup = BeautifulSoup(driver.page_source, 'lxml')
+        newMovTitle = soup.find_all('li')
+        #print(newMovTitle)
+        for i in range(0, len(newMovTitle)):
+            start = str(newMovTitle[i]).find('">') + 2
+            end = str(newMovTitle[i]).find("</a>")
+            
+            fullList.append([str(newMovTitle[i])[start:end]])
+        curpage = f"page/{j}/"
+        print(curpage)
     driver.quit()
     return fullList
 
@@ -93,7 +107,10 @@ def findimdbId(dataList, headers):
     return dataList
 
 def writeTo(fileName, cleanList):
-    with open(fileName + '.txt', "w") as f:
+    with open(fileName + '.txt', "a", encoding = 'utf-8') as f:
         for item in cleanList:
             f.write(f"{item}\n")
+            
+def removeNotFound(dirtyFile):
+    return
 main()
