@@ -4,14 +4,15 @@ import time
 import re
 import requests
 import ast
-#import movieObj
+
 def main():
     headers = startUp('eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI4MzAyZjBiNTg4MmU2NGNlNGZmN2JhOGFkYzQ5ZTM3OCIsIm5iZiI6MTc4OTUzMTE3OC40NDksInN1YiI6IjZhYWExNDJhM2Y4YTM1YjQxMmU5NTE2YyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.hQnFfNjklarSEbEWFakHmAahSWDtFsGiqYtnukKN7Kk')
     #myList = ripTubiSitemap()
     with open('fromSitemapFull.txt', 'r', encoding = 'utf-8') as f:
         myList = [ast.literal_eval(line.strip()) for line in f]
         print(len(myList))
-    for p in range(17, 71):
+    #do movies 1000 at a time incase error occurs the previous 1000 are written to file still
+    for p in range(2, 72):
         findtmdbId(myList[1000*p:(1000*p)+1000], headers)
         findimdbId(myList[1000*p:(1000*p)+1000], headers)
         #create and write file
