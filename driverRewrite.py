@@ -6,7 +6,7 @@ import requests
 import ast
 
 def main():
-    headers = startUp('eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI4MzAyZjBiNTg4MmU2NGNlNGZmN2JhOGFkYzQ5ZTM3OCIsIm5iZiI6MTc4OTUzMTE3OC40NDksInN1YiI6IjZhYWExNDJhM2Y4YTM1YjQxMmU5NTE2YyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.hQnFfNjklarSEbEWFakHmAahSWDtFsGiqYtnukKN7Kk')
+    headers = startUp('key goes here')
     #myList = ripTubiSitemap()
     with open('fromSitemapFull.txt', 'r', encoding = 'utf-8') as f:
         myList = [ast.literal_eval(line.strip()) for line in f]
